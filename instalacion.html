@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despliegue e Instalación del SGE - ASIR</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SGE_Project</div>
+        <button class="hamburger" aria-label="Abrir menú">&#9776;</button>
+        <nav class="nav-menu">
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">¿Qué es SGE?</a>
+            <a href="instalacion.html" class="active">Instalación</a>
+            <a href="seguridad.html">Seguridad y Roles</a>
+            <a href="informes.html">Informes y Exportación</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contenido-texto">
+            <h2>Memoria Técnico de Despliegue, Aprovisionamiento y Configuración del SGE</h2>
+            <p>
+                Este bloque documenta el proceso de aprovisionamiento de infraestructura local para la ejecución del SGE Dolibarr. El entorno se sustenta sobre un stack WAMP (Windows, Apache, MySQL, PHP), garantizando el entorno de ejecución idóneo para el servicio web en producción latente.
+            </p>
+
+            <hr style="margin-top: 20px; margin-bottom: 20px; border: 0; border-top: 1px solid #eee;">
+
+            <h3>1. Fase de Instalación del Servidor y Base de Datos</h3>
+            <p>
+                Para agilizar el despliegue se utiliza el paquete unificado oficial de Dolibarr. El instalador configura de forma automatizada un servidor HTTP Apache y el sistema gestor de bases de datos relacionales MaríaDB/MySQL en el bucle de retorno local (<code>localhost</code>).
+            </p>
+            <p>
+                Durante el asistente, se parametrizan los puertos de escucha de red (puerto estándar 80 para HTTP) y se levantan los servicios del sistema en segundo plano, quedando el backend listo para recibir peticiones.
+            </p>
+            
+            <img src="img/instalacion-paso1.png" alt="Inicialización de los servicios del servidor web en el SGE" class="img-doc">
+
+            <h3>2. Inicialización del Web-Based Setup y Backend</h3>
+            <p>
+                Una vez levantados los daemons del sistema, se accede mediante navegador a la interfaz loopback. El script PHP de configuración inicial ejecuta las siguientes directivas estructurales:
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.6;">
+                <li><strong>Aprovisionamiento del Esquema de BD:</strong> Creación del espacio de tablas e inyección de los diccionarios de datos necesarios para el core.</li>
+                <li><strong>Configuración del Superusuario:</strong> Generación de las credenciales maestras del administrador root del SGE para evitar accesos no autenticados en el archivo <code>conf.php</code>.</li>
+            </ul>
+
+            <h3>3. Activación Modular de Servicios (Configuración Funcional)</h3>
+            <p>
+                Con el core estabilizado, se accede al panel de administración general para habilitar los módulos requeridos por la auditoría funcional. Siguiendo un criterio de modularidad estricta, se conmutan los flags del sistema para activar dos servicios esenciales: el módulo de <strong>Terceros (CRM)</strong> y el módulo de <strong>Facturación</strong>.
+            </p>
+
+            <img src="img/configuracion-modulos.png" alt="Panel de gestión modular en el entorno de producción" class="img-doc">
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Laboratorio de Sistemas de Gestión Empresarial - ASIR</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+    
+    

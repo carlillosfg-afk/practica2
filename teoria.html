@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos Arquitectónicos de los SGE - ASIR</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SGE_Project</div>
+        <button class="hamburger" aria-label="Abrir menú">&#9776;</button>
+        <nav class="nav-menu">
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html" class="active">¿Qué es SGE?</a>
+            <a href="instalacion.html">Instalación</a>
+            <a href="seguridad.html">Seguridad y Roles</a>
+            <a href="informes.html">Informes y Exportación</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contenido-texto">
+            <h2>Arquitectura, Topologías y Fundamentos de los Sistemas de Gestión Empresarial (SGE)</h2>
+            <p>
+                Un <strong>Sistema de Gestión Empresarial (SGE)</strong>, integrado comúnmente bajo las siglas de las plataformas <strong>ERP</strong> (<em>Enterprise Resource Planning</em>), es una solución de software monolítica o distribuida orientada a la centralización de los flujos de datos operativos. Desde la perspectiva de un administrador de sistemas, su propósito es mitigar el desfase de información eliminando bases de datos aisladas e implantando una capa de persistencia única y normalizada.
+            </p>
+
+            <hr style="margin-top: 20px; margin-bottom: 20px; border: 0; border-top: 1px solid #eee;">
+
+            <h3>1. Principios de Diseño e Integridad del Software</h3>
+            <p>
+                A diferencia de los scripts de automatización o los programas de gestión aislados, un SGE estructurado a nivel corporativo se rige por tres pilares de ingeniería informática:
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.6;">
+                <li><strong>Modularidad Lógica y Desacoplamiento:</strong> La suite se divide en paquetes o módulos funcionales (ventas, almacén, logs analíticos). Esto permite un aprovisionamiento granular, donde el administrador puede habilitar servicios específicos según las necesidades de cómputo, reduciendo la superficie de ataque y el consumo de memoria en el servidor.</li>
+                <li><strong>Consistencia Transaccional (ACID):</strong> Al compartir una base de datos relacional centralizada, todas las operaciones se rigen por principios atómicos. Si un departamento actualiza un registro, el cambio es inmediato y visible para el resto del stack de red, impidiendo la existencia de datos huérfanos.</li>
+                <li><strong>Trazabilidad de Auditoría (Logging):</strong> El backend del sistema registra de forma persistente metadatos como marcas de tiempo, direcciones IP origen, y operaciones del motor de base de datos, garantizando una auditoría forense ante cualquier anomalía del sistema.</li>
+            </ul>
+
+            <img src="img/teoria.jpg" alt="Estructura modular y flujos de datos en un entorno ERP corporativo" class="img-doc">
+
+            <h3>2. Clasificación de Entornos SGE según Licenciamiento e Infraestructura</h3>
+            <p>
+                La selección y viabilidad técnica de un ERP se evalúa bajo criterios críticos de administración de sistemas, dividiéndose en dos grandes taxonomías operativas:
+            </p>
+
+            <h4 style="margin-top: 15px; color: #2c3e50;">A. Según el Modelo de Propiedad del Código Fuente</h4>
+            <p>
+                Las plataformas de <strong>Código Propietario</strong> (ej. SAP, Microsoft Dynamics) imponen fuertes restricciones de uso mediante licencias privativas y opacidad en su código, dificultando la personalización a bajo nivel. Por el contrario, los sistemas de <strong>Código Abierto (Open Source)</strong>, como Dolibarr, otorgan total soberanía al administrador, permitiendo auditar el código PHP/Python, corregir vulnerabilidades *zero-day* de manera local y suprimir costes de licenciamiento por nodo o usuario.
+            </p>
+
+            <h4 style="margin-top: 15px; color: #2c3e50;">B. Según el Modelo de Alojamiento y Carga del Servidor</h4>
+            <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.6;">
+                <li><strong>On-Premise (Despliegue Local):</strong> La aplicación y el sistema gestor de bases de datos (SGBD) se alojan en servidores físicos o contenedores virtuales de la propia organización. Requiere la configuración manual de planes de recuperación ante desastres (backup automáticos), monitorización de hardware y securización del firewall perimetral, pero garantiza privacidad absoluta de los datos.</li>
+                <li><strong>SaaS (Cloud Computación):</strong> El proveedor aloja y mantiene el stack tecnológico en la nube. Reduce el mantenimiento de la infraestructura local, pero delega la custodia de los activos de información a un tercero y condiciona la operatividad de la empresa al ancho de banda y la disponibilidad del enlace de red externo.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Laboratorio de Sistemas de Gestión Empresarial - ASIR</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explotación de Datos e Informes - Entorno SGE</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SGE_Project</div>
+        <button class="hamburger" aria-label="Abrir menú">&#9776;</button>
+        <nav class="nav-menu">
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">¿Qué es SGE?</a>
+            <a href="instalacion.html">Instalación</a>
+            <a href="seguridad.html">Seguridad y Roles</a>
+            <a href="informes.html" class="active">Informes y Exportación</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contenido-texto">
+            <h2>Módulo de Explotación de Datos y Extracción de Información (ETL)</h2>
+            <p>
+                Desde la perspectiva de la administración de sistemas, la utilidad de un SGE como Dolibarr no radica únicamente en el almacenamiento estructurado de registros, sino en la capacidad de realizar la explotación de datos (Business Intelligence) para la toma de decisiones críticas sin comprometer el rendimiento del servidor de base de datos relacional.
+            </p>
+
+            <hr style="margin-top: 20px; margin-bottom: 20px; border: 0; border-top: 1px solid #eee;">
+
+            <h3>1. Generación Automática de Informes y Cuadros de Mando</h3>
+            <p>
+                El motor del SGE procesa las transacciones en tiempo real. Tras la inserción de registros de prueba en los módulos operativos (entidades de facturación y diccionarios de terceros), el backend de Dolibarr compila métricas consolidadas dentro del menú de <strong>Facturación > Estadísticas</strong>.
+            </p>
+            <p>
+                A nivel analítico, el sistema abstrae las consultas SQL complejas (operaciones de agregación, uniones `JOIN` y filtrados por marcas de tiempo) para renderizar cuadros de mando visuales. Estos informes representan la fluctuación de los flujos de caja y el volumen transaccional mediante gráficos vectoriales dinámicos.
+            </p>
+            
+            <img src="img/informe-exportar.png" alt="Cuadro de mando analítico del SGE" class="img-doc">
+
+            <h3>2. Procedimiento de Exportación y Volcado de Datos Externos</h3>
+            <p>
+                Para garantizar la interoperabilidad con herramientas externas de análisis estadístico o auditorías de sistemas, Dolibarr expone un asistente de exportación modular que actúa como un flujo ETL básico (Extracción, Transformación y Carga):
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.6;">
+                <li><strong>Definición del dataset de origen:</strong> Acotación del ámbito lógico (tablas de clientes, registros analíticos o históricos de stock).</li>
+                <li><strong>Criba de campos (Filtrado de atributos):</strong> Selección selectiva de variables de la base de datos (identificadores únicos, bases imponibles, metadatos temporales) minimizando la sobrecarga de datos huérfanos.</li>
+                <li><strong>Selección del formato de salida:</strong> Formateo de la información según el destino de uso:
+                    <ul>
+                        <li><strong>Formatos planos delimitados (CSV / Excel):</strong> Estructuras óptimas para la manipulación mediante scripts de automatización o tabulación dinámica.</li>
+                        <li><strong>Formatos portables (PDF):</strong> Documentos planos no modificables orientados a la persistencia de informes formales y auditorías de solo lectura.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>3. Evaluación de Impacto en la Infraestructura</h3>
+            <p>
+                La correcta parametrización de estos módulos previene la ejecución de consultas pesadas y mal optimizadas de forma directa sobre la base de datos en producción. Esto salvaguarda la disponibilidad del servicio web y evita bloqueos de tablas distribuidas en entornos corporativos simulados.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Laboratorio de Sistemas de Gestión Empresarial - ASIR</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

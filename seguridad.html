@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad, Roles y Privilegios - Entorno SGE</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SGE_Project</div>
+        <button class="hamburger" aria-label="Abrir menú">&#9776;</button>
+        <nav class="nav-menu">
+            <a href="index.html">Inicio</a>
+            <a href="teoria.html">¿Qué es SGE?</a>
+            <a href="instalacion.html">Instalación</a>
+            <a href="seguridad.html" class="active">Seguridad y Roles</a>
+            <a href="informes.html">Informes y Exportación</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contenido-texto">
+            <h2>Políticas de Seguridad de la Información, Control de Acceso y Gestión de Privilegios</h2>
+            <p>
+                En cualquier infraestructura corporativa, la seguridad del SGE constituye un pilar crítico. Dado que el sistema centraliza la persistencia de datos financieros, comerciales y de recursos humanos, es imperativo implementar un modelo de **Control de Acceso Basado en Roles (RBAC)** para mitigar riesgos de fugas de información, modificaciones no autorizadas o escalada de privilegios.
+            </p>
+
+            <hr style="margin-top: 20px; margin-bottom: 20px; border: 0; border-top: 1px solid #eee;">
+
+            <h3>1. El Principio de Mínimo Privilegio</h3>
+            <p>
+                Para la auditoría de este entorno de pruebas, hemos aplicado el **Principio de Mínimo Privilegio**. Este estándar dicta que una cuenta de usuario debe poseer exclusivamente los permisos necesarios para la ejecución de sus tareas operativas explícitas, bloqueando el resto de llamadas al sistema. 
+            </p>
+            <p>
+                De este modo, si las credenciales de un empleado se ven comprometidas (por ejemplo, mediante técnicas de ingeniería social o malware en el cliente), el impacto del incidente de seguridad queda confinado únicamente al área lógica asignada a dicho perfil, protegiendo las tablas críticas de la base de datos.
+            </p>
+
+            <h3>2. Configuración de la Matriz de Permisos en Dolibarr</h3>
+            <p>
+                Para verificar el aislamiento de perfiles en producción, se ha procedido con el siguiente despliegue técnico dentro del panel de administración (<strong>Configuración > Usuarios y Grupos</strong>):
+            </p>
+            <ul style="margin-left: 20px; margin-bottom: 20px; line-height: 1.6;">
+                <li><strong>Aislamiento de Cuentas:</strong> Se ha revocado el uso de la cuenta raíz corporativa (Superadmin) para tareas ordinarias y se ha generado una identidad de prueba bajo el identificador <code>empleado_ventas</code>.</li>
+                <li><strong>Asignación de Atributos (Permisos Modulares):</strong> En la matriz de privilegios del usuario, se han habilitado con un indicador verde las capacidades de lectura y escritura en los módulos de <em>Terceros</em> y <em>Presupuestos</em>.</li>
+                <li><strong>Restricciones de Escritura y Destrucción:</strong> Se han marcado explícitamente en rojo los privilegios de purga o eliminación física de registros (<code>DELETE</code>), así como el acceso al directorio raíz de configuración de red del backend.</li>
+            </ul>
+            
+            <img src="img/seguridad-roles.png" alt="Matriz de control de accesos RBAC en el SGE" class="img-doc">
+
+            <h3>3. Mecanismos de Autenticación y Auditoría (Logs)</h3>
+            <p>
+                Más allá de la lógica de negocio de la aplicación, el SGE cuenta con capas adicionales de protección perimetral. Durante las pruebas de conectividad en una sesión de navegación aislada (Modo Incógnito), se ha validado que el usuario restringido carece por completo de menús de configuración global o herramientas de administración.
+            </p>
+            <p>
+                Cualquier intento de evasión de estas directivas queda registrado en las trazas de auditoría (logs del sistema en el servidor Apache), permitiendo al administrador de sistemas trazar correlaciones de eventos e identificar actividades sospechosas de forma proactiva.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Laboratorio de Sistemas de Gestión Empresarial - ASIR</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
